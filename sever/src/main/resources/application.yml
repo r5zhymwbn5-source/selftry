@@ -1,0 +1,40 @@
+# =============================================
+# java1234会议室预约管理系统 - 后端配置
+# =============================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sever
+
+  # MySQL 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/java1234_meeting?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # Jackson 日期格式配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.clawedpen.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 自定义文件上传路径
+upload:
+  path: D:/uploads/

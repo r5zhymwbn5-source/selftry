@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clawedpen.mapper.NoticeMapper">
+
+    <!-- 查询所有公告（按创建时间降序） -->
+    <select id="findAll" resultType="com.clawedpen.entity.Notice">
+        SELECT * FROM t_notice ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查找公告 -->
+    <select id="findById" resultType="com.clawedpen.entity.Notice">
+        SELECT * FROM t_notice WHERE id = #{id}
+    </select>
+
+    <!-- 插入公告 -->
+    <insert id="insert" parameterType="com.clawedpen.entity.Notice" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_notice (title, content, create_time)
+        VALUES (#{title}, #{content}, NOW())
+    </insert>
+
+    <!-- 更新公告 -->
+    <update id="update" parameterType="com.clawedpen.entity.Notice">
+        UPDATE t_notice
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除公告 -->
+    <delete id="deleteById">
+        DELETE FROM t_notice WHERE id = #{id}
+    </delete>
+
+</mapper>

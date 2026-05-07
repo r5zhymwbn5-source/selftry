@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.clawedpen.mapper.RoomMapper">
+
+    <!-- 查询所有会议室 -->
+    <select id="findAll" resultType="com.clawedpen.entity.MeetingRoom">
+        SELECT * FROM t_meeting_room ORDER BY create_time DESC
+    </select>
+
+    <!-- 根据ID查找会议室 -->
+    <select id="findById" resultType="com.clawedpen.entity.MeetingRoom">
+        SELECT * FROM t_meeting_room WHERE id = #{id}
+    </select>
+
+    <!-- 插入会议室 -->
+    <insert id="insert" parameterType="com.clawedpen.entity.MeetingRoom" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_meeting_room (name, location, capacity, equipment, description, image, status, create_time)
+        VALUES (#{name}, #{location}, #{capacity}, #{equipment}, #{description}, #{image}, #{status}, NOW())
+    </insert>
+
+    <!-- 更新会议室 -->
+    <update id="update" parameterType="com.clawedpen.entity.MeetingRoom">
+        UPDATE t_meeting_room
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="capacity != null">capacity = #{capacity},</if>
+            <if test="equipment != null">equipment = #{equipment},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="image != null">image = #{image},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除会议室 -->
+    <delete id="deleteById">
+        DELETE FROM t_meeting_room WHERE id = #{id}
+    </delete>
+
+    <!-- 统计会议室总数 -->
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM t_meeting_room
+    </select>
+
+</mapper>
